@@ -1,0 +1,1051 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap");
+
+/* ===== Colours used on this site =====
+   Plum      #3B1C4A
+   Coral     #FF5D73
+   Sunshine  #FFC857
+   Teal      #2EC4B6
+   Purple    #9B5DE5
+   Lilac     #F3E8FF
+   Cream     #FFF7FB
+*/
+
+/* ===== General styles ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px; /* keeps headings below the navbar */
+}
+
+body {
+    font-family: "Nunito", "Trebuchet MS", Arial, sans-serif;
+    font-size: 18px;
+    color: #2B1B35;
+    background-color: #FFF7FB;
+    overflow-x: hidden; /* the tilted strip should not make the page scroll sideways */
+}
+
+h1, h2, h3, .brand-name {
+    font-family: "Baloo 2", "Trebuchet MS", Arial, sans-serif;
+    font-weight: 800;
+}
+
+/* ===== Navigation bar ===== */
+#navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFFFFF;
+    padding: 8px 30px;
+    box-shadow: 0 4px 18px rgba(59, 28, 74, 0.18);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.nav-logo {
+    display: block;
+    height: 60px;
+}
+
+.brand-text {
+    display: block;
+}
+
+.brand-name {
+    display: block;
+    font-size: 30px;
+    line-height: 1;
+    color: #3B1C4A;
+}
+
+.brand-name em {
+    font-style: normal;
+    color: #FF5D73;
+}
+
+.brand-line {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8A7A96;
+    margin-top: 3px;
+}
+
+#navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style-type: none;
+}
+
+#navbar li a {
+    display: block;
+    color: #3B1C4A;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 9px 16px;
+    border-radius: 30px;
+}
+
+#navbar li a:hover {
+    background: linear-gradient(90deg, #FF5D73, #FF8A5B);
+    color: #FFFFFF;
+}
+
+/* ===== Hero section ===== */
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    color: #FFFFFF;
+    border-radius: 0 0 60px 60px;
+    /* this picture shows if the video is missing */
+    background: #3B1C4A url("images/hero.jpg") center / cover;
+}
+
+.hero video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Plum layer over the video */
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(rgba(59, 28, 74, 0.5), rgba(59, 28, 74, 0.88));
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 88px;
+    line-height: 1;
+    color: #FFFFFF;
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: #FFC857;
+}
+
+.hero p {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 20px 0 30px;
+}
+
+/* ===== Buttons (glossy colour pills) ===== */
+.btn {
+    display: inline-block;
+    font-family: "Baloo 2", "Trebuchet MS", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 13px 32px;
+    margin: 8px 10px 8px 0;
+    border: none;
+    border-radius: 40px;
+    box-shadow: 0 8px 18px rgba(255, 93, 115, 0.45);
+    cursor: pointer;
+}
+
+.yellow {
+    background: linear-gradient(90deg, #FF5D73, #FF8A5B);
+    color: #FFFFFF;
+}
+
+.blue {
+    background: linear-gradient(90deg, #7B3FC4, #3B1C4A);
+    color: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(59, 28, 74, 0.4);
+}
+
+.white {
+    background: #FFFFFF;
+    color: #3B1C4A;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    filter: brightness(1.1);
+}
+
+.hero .btn,
+.cta .btn {
+    margin: 8px 10px;
+}
+
+/* ===== Words strip ===== */
+.ticker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 40px;
+    background: linear-gradient(90deg, #2EC4B6, #5FD8CC);
+    color: #3B1C4A;
+    font-family: "Baloo 2", "Trebuchet MS", Arial, sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    padding: 14px 20px;
+    margin-top: -30px;
+    position: relative;
+    z-index: 2;
+    transform: rotate(-1deg);
+    box-shadow: 0 6px 14px rgba(59, 28, 74, 0.25);
+}
+
+/* ===== Content sections ===== */
+.content {
+    width: 1100px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 70px 20px;
+}
+
+.content h2,
+.split h2,
+.cta h2 {
+    font-size: 46px;
+    line-height: 1.15;
+    color: #3B1C4A;
+    margin-bottom: 35px;
+}
+
+.content h2 em,
+.split h2 em {
+    font-style: normal;
+    color: #FF5D73;
+}
+
+/* small colourful line under centered headings */
+.content > h2 {
+    text-align: center;
+}
+
+.content > h2::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 7px;
+    margin: 12px auto 0;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #FF5D73, #FFC857, #2EC4B6);
+}
+
+.content p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* Section colours */
+.band {
+    background-color: #F3E8FF;
+}
+
+.stats {
+    background-color: #FFFFFF;
+    padding-top: 20px;
+}
+
+#how,
+#dashboard {
+    background-color: #E3F8F5;
+}
+
+#getfood {
+    background-color: #FFF0E3;
+}
+
+/* Picture backgrounds across the full page */
+#about {
+    background: linear-gradient(rgba(255, 247, 251, 0.94), rgba(255, 247, 251, 0.94)), url("images/bg.jpg") center / cover;
+}
+
+#donate {
+    background: linear-gradient(rgba(59, 28, 74, 0.9), rgba(59, 28, 74, 0.9)), url("images/bg.jpg") center / cover;
+}
+
+#donate h2,
+.cta h2 {
+    color: #FFFFFF;
+}
+
+#donate h2 em,
+.cta h2 em {
+    color: #FFC857;
+}
+
+/* ===== Pictures with nice edges ===== */
+.image-right,
+.how-picture,
+.gallery img,
+.split img,
+.photo {
+    border: 6px solid #FFFFFF;
+    border-radius: 32px;
+    box-shadow: 0 14px 30px rgba(59, 28, 74, 0.3);
+}
+
+/* Floating picture, text flows around it */
+.image-right {
+    float: right;
+    width: 340px;
+    max-width: 100%;
+    margin: 0 0 28px 35px;
+}
+
+.clear {
+    clear: both;
+    margin-top: 40px;
+}
+
+.how-picture {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 40px;
+}
+
+/* Picture on one side, words on the other */
+.split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 50px;
+}
+
+.split img {
+    flex: 1 1 400px;
+    min-width: 0;
+    height: 420px;
+    object-fit: cover;
+}
+
+.split div {
+    flex: 1 1 400px;
+    line-height: 1.7;
+}
+
+.split p {
+    margin-bottom: 20px;
+}
+
+.gallery {
+    gap: 30px;
+}
+
+.gallery img {
+    flex: 1 1 280px;
+    min-width: 0;
+    height: 300px;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    padding: 8px;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background-color: #E3F8F5;
+    margin-bottom: 18px;
+    border-width: 4px;
+    border-radius: 22px;
+    box-shadow: 0 8px 16px rgba(59, 28, 74, 0.25);
+}
+
+/* ===== Mascot section ===== */
+.meet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.mascot {
+    flex: 0 0 auto;
+    width: 300px;
+    max-width: 100%;
+    border: 8px solid #FFFFFF;
+    border-radius: 50%;
+    box-shadow: 0 14px 30px rgba(59, 28, 74, 0.3);
+}
+
+.bubble {
+    flex: 1 1 380px;
+    background-color: #FFFFFF;
+    border-top: 8px solid #FF5D73;
+    border-radius: 32px;
+    padding: 30px;
+    box-shadow: 0 14px 30px rgba(59, 28, 74, 0.2);
+}
+
+.content .bubble p {
+    margin-bottom: 10px;
+}
+
+.bubble h3 {
+    font-size: 30px;
+    color: #FF5D73;
+    margin-bottom: 8px;
+}
+
+/* small round helper in the corner */
+.helper {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 10;
+    display: block;
+    width: 84px;
+    height: 84px;
+    border: 4px solid #FFFFFF;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(59, 28, 74, 0.45);
+}
+
+.helper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.helper:hover {
+    transform: scale(1.12);
+}
+
+/* ===== Cards ===== */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+}
+
+.gap-top {
+    margin-top: 26px;
+}
+
+.card {
+    flex: 1 1 280px;
+    background-color: #FFFFFF;
+    border-top: 8px solid #9B5DE5;
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: 0 10px 24px rgba(59, 28, 74, 0.15);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 32px rgba(59, 28, 74, 0.28);
+}
+
+/* three colours repeat across the cards */
+.card:nth-child(3n+1) {
+    background-color: #F6EDFF;
+    border-top-color: #9B5DE5;
+}
+
+.card:nth-child(3n+2) {
+    background-color: #E4F9F6;
+    border-top-color: #2EC4B6;
+}
+
+.card:nth-child(3n+3) {
+    background-color: #FFEEE3;
+    border-top-color: #FF5D73;
+}
+
+.card h3,
+.subheading {
+    font-size: 24px;
+    color: #3B1C4A;
+    margin-bottom: 6px;
+}
+
+.card p {
+    margin-bottom: 8px;
+}
+
+.mini {
+    flex-basis: 200px;
+}
+
+.card .btn {
+    margin-bottom: 4px;
+}
+
+.steps {
+    list-style-position: inside;
+    font-weight: 800;
+}
+
+.quote {
+    font-style: italic;
+    font-size: 19px;
+}
+
+.who {
+    font-weight: 800;
+    color: #7B3FC4;
+}
+
+.org-logo {
+    height: 36px;
+    vertical-align: middle;
+    margin-right: 8px;
+    border-radius: 10px;
+}
+
+/* ===== Status labels (soft badges) ===== */
+.status {
+    display: block;
+    width: max-content;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 4px 16px;
+    margin: 8px 0 14px;
+    border-radius: 20px;
+}
+
+p.available {
+    background-color: #C9F4E4;
+    color: #0B7A5A;
+}
+
+p.pending {
+    background-color: #FFE9B0;
+    color: #9A6200;
+}
+
+p.unavailable {
+    background-color: #FFD3D9;
+    color: #B01E3A;
+}
+
+p.done {
+    background-color: #E3D4FF;
+    color: #5B2A86;
+}
+
+/* status words inside the tables */
+td.available {
+    color: #0B7A5A;
+    font-weight: 800;
+}
+
+td.pending {
+    color: #9A6200;
+    font-weight: 800;
+}
+
+td.unavailable {
+    color: #B01E3A;
+    font-weight: 800;
+}
+
+/* ===== Call to action ===== */
+.cta {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(rgba(59, 28, 74, 0.88), rgba(59, 28, 74, 0.88)), url("images/bg.jpg") center / cover;
+}
+
+.cta h2 {
+    margin-bottom: 25px;
+}
+
+/* ===== Forms ===== */
+.form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background-color: #FFFFFF;
+    color: #2B1B35;
+    border-top: 8px solid #FF5D73;
+    border-radius: 32px;
+    padding: 34px;
+    box-shadow: 0 16px 34px rgba(59, 28, 74, 0.3);
+}
+
+.form input,
+.form textarea {
+    flex: 1 1 280px;
+    min-width: 0;
+    font-family: "Nunito", "Trebuchet MS", Arial, sans-serif;
+    font-size: 16px;
+    color: #2B1B35;
+    padding: 13px 16px;
+    background-color: #FBF4FF;
+    border: 2px solid #E3D0F5;
+    border-radius: 16px;
+}
+
+.form input:focus,
+.form textarea:focus {
+    background-color: #FFFFFF;
+    border-color: #9B5DE5;
+    box-shadow: 0 0 0 4px rgba(155, 93, 229, 0.2);
+}
+
+.form .wide {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+.form textarea {
+    height: 100px;
+}
+
+.form .btn {
+    margin: 4px 0;
+}
+
+.form .clear-btn {
+    background: #F3E8FF;
+    color: #3B1C4A;
+    box-shadow: none;
+}
+
+.login {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.note {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.subheading {
+    font-size: 28px;
+    margin: 50px 0 18px;
+}
+
+/* ===== Admin dashboard ===== */
+.summary {
+    flex: 1 1 200px;
+    text-align: center;
+    background: linear-gradient(160deg, #7B3FC4, #3B1C4A);
+    color: #FFFFFF;
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow: 0 12px 24px rgba(59, 28, 74, 0.3);
+}
+
+.summary h3 {
+    font-size: 50px;
+    color: #FFC857;
+}
+
+.summary p {
+    margin: 0;
+    font-weight: 700;
+}
+
+.table-box {
+    overflow-x: auto; /* table scrolls on small phones */
+    border-radius: 22px;
+    box-shadow: 0 10px 24px rgba(59, 28, 74, 0.2);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    font-size: 16px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid #F0E4FA;
+}
+
+th {
+    background: linear-gradient(90deg, #7B3FC4, #3B1C4A);
+    color: #FFFFFF;
+    font-family: "Baloo 2", "Trebuchet MS", Arial, sans-serif;
+    font-size: 17px;
+}
+
+.small {
+    display: inline-block;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 20px;
+    padding: 6px 16px;
+}
+
+.small:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+.approve {
+    background-color: #1FAF8E;
+}
+
+.reject {
+    background-color: #FF5D73;
+}
+
+/* ===== Footer ===== */
+.footer {
+    background-color: #2A1236;
+    color: #EADFF2;
+    border-radius: 60px 60px 0 0;
+    padding: 60px 20px 20px;
+}
+
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    width: 1100px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.footer-box {
+    flex: 1 1 220px;
+    text-align: center;
+}
+
+.footer img {
+    width: 160px;
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    padding: 10px;
+    margin-bottom: 12px;
+}
+
+.footer h3 {
+    font-size: 26px;
+    color: #FFC857;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    margin-bottom: 8px;
+}
+
+.footer a {
+    color: #EADFF2;
+}
+
+.footer a:hover {
+    color: #FFC857;
+}
+
+.team {
+    width: 1100px;
+    max-width: 100%;
+    margin: 40px auto 0;
+    text-align: center;
+}
+
+.team-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.member {
+    background: linear-gradient(90deg, #FF5D73, #FF8A5B);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 9px 22px;
+    border-radius: 30px;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 35px;
+    padding-top: 15px;
+    border-top: 1px solid #4B2A5C;
+}
+
+/* ===== Back to top button ===== */
+.to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    width: 52px;
+    height: 52px;
+    line-height: 52px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #FF5D73, #FF8A5B);
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(255, 93, 115, 0.55);
+}
+
+.to-top:hover {
+    transform: translateY(-4px) scale(1.08);
+}
+
+/* ===== Small screens ===== */
+@media (max-width: 700px) {
+    html {
+        scroll-padding-top: 190px;
+    }
+
+    #navbar {
+        justify-content: center;
+        padding: 6px;
+    }
+
+    #navbar ul {
+        justify-content: center;
+    }
+
+    #navbar li a {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+    .nav-logo {
+        height: 48px;
+    }
+
+    .brand-line {
+        font-size: 10px;
+    }
+
+    .hero {
+        border-radius: 0 0 36px 36px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .content {
+        padding: 50px 20px;
+    }
+
+    .content h2,
+    .split h2,
+    .cta h2 {
+        font-size: 34px;
+    }
+
+    .image-right {
+        float: none;
+        margin: 0 0 28px 0;
+        width: 100%;
+    }
+
+    .split img {
+        height: 280px;
+    }
+
+    .mascot {
+        width: 240px;
+    }
+
+    .ticker {
+        font-size: 16px;
+    }
+
+    .helper {
+        width: 64px;
+        height: 64px;
+    }
+
+    .footer {
+        border-radius: 36px 36px 0 0;
+    }
+}
+
+
+/* ===== Added for JavaScript ===== */
+/* JavaScript adds or removes this class to hide or show the dashboard */
+.hidden {
+    display: none;
+}
+
+/* the Approve and Reject are buttons now, so we remove the default button look */
+button.small {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ===== More friendly touches ===== */
+
+/* things move smoothly instead of jumping */
+.btn, .card, .small, .filter-btn, #navbar li a, .helper, .to-top {
+    transition: 0.3s;
+}
+
+/* colour of text when you highlight it with the mouse */
+::selection {
+    background-color: #FFC857;
+    color: #3B1C4A;
+}
+
+/* filter buttons above the food cards */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    color: #3B1C4A;
+    background-color: #FFFFFF;
+    border: 2px solid #9B5DE5;
+    border-radius: 30px;
+    padding: 8px 22px;
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background-color: #F3E8FF;
+}
+
+.filter-btn.active {
+    background-color: #9B5DE5;
+    color: #FFFFFF;
+}
+
+/* dropdown list and date box look like the other form boxes */
+.form select {
+    flex: 1 1 280px;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px;
+    color: #2B1B35;
+    padding: 13px 16px;
+    background-color: #FBF4FF;
+    border: 2px solid #E3D0F5;
+    border-radius: 16px;
+}
+
+/* labels, checkboxes and radio buttons */
+.form .field-label {
+    flex-basis: 100%;
+    font-weight: 800;
+    margin-bottom: -8px;
+}
+
+.form label.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form input[type="checkbox"],
+.form input[type="radio"] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    accent-color: #9B5DE5;
+    cursor: pointer;
+}
+
+.options {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 26px;
+}
+
+.options p {
+    flex-basis: 100%;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* green message after sending a form, red when something is wrong */
+.message {
+    flex-basis: 100%;
+    background-color: #C9F4E4;
+    color: #0B7A5A;
+    font-weight: 800;
+    padding: 12px 18px;
+    border-radius: 16px;
+}
+
+.message.error {
+    background-color: #FFD3D9;
+    color: #B01E3A;
+}
+
+/* questions you can click */
+.question {
+    cursor: pointer;
+}
+
+.question::after {
+    content: " +";
+    color: #FF5D73;
+}
+
+.question:hover {
+    color: #9B5DE5;
+}
+
+.logout-row {
+    text-align: center;
+    margin: 20px 0 35px;
+}
